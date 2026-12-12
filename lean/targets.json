@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-020327-6A03-ZhangAntiregularIndependencePolynomialUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 3$, let $H$ be a finite antiregular $k$-uniform hypergraph and let $K$ be any finite $T_2$-threshold $k$-uniform hypergraph. If $I(H;x)=I(K;x)$, must there be a bijection from the vertices of $H$ to the vertices of $K$ that carries the edge set of $H$ onto that of $K$?",
+          "title": "Do independence polynomials identify antiregular hypergraphs within the second threshold class?",
+          "value": "The question asks whether independent-set counts by size distinguish each antiregular hypergraph from all other hypergraphs in the threshold family specified by Zhang."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，设 $H$ 是有限反正则 $k$-均匀超图，$K$ 是任意有限 $T_2$ 阈值 $k$-均匀超图。若 $I(H;x)=I(K;x)$，是否必有从 $H$ 的顶点集到 $K$ 的顶点集的双射，将 $H$ 的超边集恰好映到 $K$ 的超边集？",
+          "title": "独立多项式能否在第二类阈值超图中唯一确定反正则超图？",
+          "value": "此题考察按大小统计的独立集计数能否在 Zhang 指定的阈值超图类中唯一确定每个反正则超图的同构类型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Erchuan Zhang"
+        ],
+        "locator": "Version one of the arXiv preprint, page seventeen, immediately before Example Three, and page eighteen, the first question in the final paragraph of the conclusion.",
+        "path": "README.md",
+        "prior_credit": "Erchuan Zhang states the question and thanks David Suter for bringing the questions in the paper to his attention. Trureturing certified a five-vertex counterexample to the broader threshold question. The second hypergraph of that pair admits the alternating construction illustrated in Zhang’s first figure.",
+        "revision": "0b469a68af632903cc0d0d283992636a9ab265b1",
+        "sha256": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895"
+      },
+      "state": "preparing",
+      "target_digest": "350ff194ed9beecbca774e1e6bf1c85f879d76b566eef20c19d0d9edd548c182"
+    }
+  }
 }
