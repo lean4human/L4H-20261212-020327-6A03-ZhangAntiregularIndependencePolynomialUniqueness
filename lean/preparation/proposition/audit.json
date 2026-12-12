@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint is three, so all quantified edge sizes from the paper are represented by natural numbers.",
+      "clause": "universality-and-finite-vertices",
+      "conclusion": "For any admissible pair, polynomial equality implies the existence of a vertex isomorphism between the given hypergraphs.",
+      "definitions": "The vertex types carry finite enumerations and decidable equality. Their edge sets range over finite sets of vertex subsets.",
+      "dependencies": "The paper states its standing size convention on page two and specifies the comparison class on pages seventeen and eighteen.",
+      "hypotheses": "The shared lower bound of three appears before all vertex and edge data, and uniformity and the two class hypotheses follow.",
+      "nonvacuity": "The quantifiers allow the shared size three and two one-vertex carriers, which admit the required edgeless instances.",
+      "quantifiers": "The assertion ranges over every shared integer size at least three and every pair of finite hypergraphs of the stated kinds.",
+      "scope_and_credit": "Erchuan Zhang asks the antiregular question before Example Three and repeats it first in the conclusion's last paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A uniform hypergraph can have no edges. If it has fewer vertices than the edge size, the condition forces this case.",
+      "clause": "uniform-edges",
+      "conclusion": "The two cardinality conditions restrict the domain of the isomorphism implication to uniform hypergraphs of the same size.",
+      "definitions": "An edge is represented by a finite subset of the corresponding vertex type, and an edge set contains each edge at most once.",
+      "dependencies": "The definition of hypergraph and uniformity on page two identifies edges as nonempty sets. The shared lower bound ensures nonempty edges here.",
+      "hypotheses": "Both edge sets use the same size parameter, so each of their members has exactly the shared number of vertices.",
+      "nonvacuity": "On a vertex set of the shared size there can be a single edge containing every vertex. Edgeless sets are also permitted.",
+      "quantifiers": "In each hypergraph, the cardinality condition is imposed on every member of its respective edge set.",
+      "scope_and_credit": "The source definition of uniformity applies to both members of Zhang's first comparison and is used unchanged in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive vertex count below the edge size is allowed and has no eligible subset. At the first eligible position either kind may occur.",
+      "clause": "antiregular-construction",
+      "conclusion": "The equivalence generates every edge whose last vertex is added as dominating and excludes every edge whose last vertex is added as isolated.",
+      "definitions": "In a candidate subset, membership is controlled by its unique last vertex. The parity of the zero-based index relative to the first eligible position selects dominating additions.",
+      "dependencies": "Definition One dot One and Equation Five give the two construction strings. The membership equivalence expresses their isolated and dominating additions directly.",
+      "hypotheses": "The order covers the entire first vertex set. The index guard places every potential dominating addition at the position equal to the edge size or later in one-based indexing.",
+      "nonvacuity": "A single isolated vertex satisfies the order condition. At the shared edge size, the first dominating choice can create the full vertex edge.",
+      "quantifiers": "There exists a positive finite order and there are two possible first choices. The edge equivalence tests every subset of the shared size.",
+      "scope_and_credit": "The antiregular construction is Zhang's condition on the first hypergraph. Connected and disconnected possibilities are both represented.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality to the threshold excludes the subset as an edge. A smaller comparison vertex set has no subsets to which the test applies.",
+      "clause": "second-threshold-condition",
+      "conclusion": "Lean uses the equivalence of edge membership and a strict comparison with the sum, with the threshold on the left of the less-than relation.",
+      "definitions": "A subset of the shared size is an edge exactly when its vertex label sum exceeds the common threshold.",
+      "dependencies": "The second condition of Definition Four dot One on page twelve provides the test. The same condition is used in the paper's comparison paragraph.",
+      "hypotheses": "Each tested subset has the shared cardinality. The sign of each label and the value of the threshold are unrestricted.",
+      "nonvacuity": "An edgeless comparison hypergraph is witnessed by assigning zero to every vertex and taking a zero threshold.",
+      "quantifiers": "The comparison hypergraph admits one real label function and one real threshold for all subsets of the shared size.",
+      "scope_and_credit": "Zhang invokes this threshold class on page seventeen. The frozen condition is imposed on the comparison hypergraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes the constant term because every edge has positive size. Every singleton is independent for the allowed edge sizes.",
+      "clause": "independence-polynomial",
+      "conclusion": "The formula in Lean is the source's independence polynomial interpreted as a formal polynomial with integer coefficients.",
+      "definitions": "For each independent subset the monomial is the formal variable raised to the subset cardinality. Adding these monomials counts independent subsets by size.",
+      "dependencies": "The independent-set definition just before Equation Eight on page three supplies the filter. Equation Eight supplies the polynomial sum.",
+      "hypotheses": "The vertex set is finite, so every subset is enumerated. Independence tests containment against every edge, including those consisting of more than two vertices.",
+      "nonvacuity": "Every admissible vertex set has an empty independent subset. A one-vertex edgeless example has one singleton term as well.",
+      "quantifiers": "The polynomial sums over all finite vertex subsets that contain no member of the hypergraph's edge set.",
+      "scope_and_credit": "The same polynomial defined in the source is evaluated for each of the two hypergraphs named in Zhang's question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first-degree coefficient is the vertex count because every singleton is independent. Equality therefore rules out a comparison set with a different vertex count.",
+      "clause": "polynomial-equality",
+      "conclusion": "The equality premise is used in the direction from identical independence polynomials to the existence of an isomorphism.",
+      "definitions": "Equality in the integer polynomial ring means that the coefficients counting independent subsets coincide at every size.",
+      "dependencies": "Equation Eight supplies the common polynomial construction and the paragraph before Example Three asks about uniqueness within the specified family.",
+      "hypotheses": "The final antecedent is imposed after uniformity, antiregularity for the first hypergraph, and the threshold condition for the comparison hypergraph.",
+      "nonvacuity": "Two one-vertex edgeless hypergraphs have identical constant and linear terms and satisfy the equality premise.",
+      "quantifiers": "For every pair allowed by the preceding hypotheses, the equality of its two full polynomials is the final antecedent.",
+      "scope_and_credit": "Full polynomial equality belongs to Zhang's first question, restated in the conclusion, with the antiregular member fixed only by its hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two edgeless carriers of the same size, a vertex bijection satisfies the conclusion. Subsets of the wrong size are nonedges on both sides.",
+      "clause": "edge-set-isomorphism",
+      "conclusion": "The two directions of edge membership ensure that the vertex map preserves edges and reaches every edge of the comparison hypergraph.",
+      "definitions": "The vertex equivalence maps a finite subset through its embedding into the comparison vertex set. Its inverse gives a preimage for every comparison subset.",
+      "dependencies": "The uniqueness question on page seventeen is expressed up to isomorphism. The next question on page eighteen makes the isomorphism language explicit.",
+      "hypotheses": "The same admissibility and polynomial equality premises precede the existential vertex equivalence in the frozen proposition.",
+      "nonvacuity": "On the one-vertex edgeless pair the identity equivalence supplies an isomorphism of the edge sets.",
+      "quantifiers": "The consequent asserts that there exists a vertex equivalence for which edge membership agrees on every subset of the first vertex set.",
+      "scope_and_credit": "Zhang's first question is frozen as the universal positive assertion. A proof or a counterexample can settle that assertion in the topic repository.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e02f82007c1e68b5dc1bfcfcbc095a0acbea4ef595251d207faa4e937c98b32a",
+  "repository": "lean4human/L4H-20261212-020327-6A03-ZhangAntiregularIndependencePolynomialUniqueness",
+  "reviewer_operation": "site-review-Hsj4V17kP3339lAXvExqhUC0beFGnLPzDPU5YKTvWX8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original comparison paragraph on page seventeen and the first question in the conclusion's closing paragraph on page eighteen determine the quantifiers, hypotheses and requested conclusion. Page two supplies the common lower bound, uniform edges and alternating antiregular construction. Page three supplies the independent-set definition and polynomial formula. The second condition of Definition Four dot One on page twelve supplies the comparison hypothesis. The frozen English manuscript and bilingual publication content express each of these conditions. The Lean target implements them as one implication from uniformity, construction, threshold and polynomial equality to an edge-preserving vertex equivalence. The following question in the conclusion has a broader scope and is recorded separately.",
+  "source_digest": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895",
+  "target_id": "proposition"
+}
