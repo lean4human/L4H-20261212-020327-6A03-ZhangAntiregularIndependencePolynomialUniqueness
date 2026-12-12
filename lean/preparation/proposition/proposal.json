@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 3$, let $H$ be a finite antiregular $k$-uniform hypergraph and let $K$ be any finite $T_2$-threshold $k$-uniform hypergraph.",
+      "id": "universality-and-finite-vertices",
+      "lean_fragment": "    ∀ (k : ℕ), 3 ≤ k →\n      ∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n        (edgesH : Finset (Finset V)) (edgesK : Finset (Finset W)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite $k$-uniform hypergraph $H=(V,E)$ consists of a finite vertex set $V$ and a set $E$ of $k$-element subsets of $V$.",
+      "id": "uniform-edges",
+      "lean_fragment": "        (∀ e ∈ edgesH, e.card = k) →\n        (∀ e ∈ edgesK, e.card = k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $k$-uniform hypergraph with at least one vertex is antiregular if it admits the following vertex order. Begin with $k-1$ isolated vertices, or exhaust the vertex set with isolated vertices if it has fewer than $k-1$. From the $k$th vertex onward, alternate isolated and dominating additions, starting with either kind. An isolated addition creates no edges. A dominating addition creates every edge made up of that new vertex and $k-1$ earlier vertices.",
+      "id": "antiregular-construction",
+      "lean_fragment": "        (∃ (n : ℕ) (order : Fin n ≃ V) (firstDominating : Bool), 0 < n ∧\n          ∀ e : Finset (Fin n), e.card = k →\n            (e.map order.toEmbedding ∈ edgesH ↔\n              ∃ last ∈ e, (∀ i ∈ e, i ≤ last) ∧ k - 1 ≤ last.val ∧\n                (last.val - (k - 1)) % 2 = (if firstDominating then 0 else 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $T_2$-threshold if there exist a labeling $c\\colon V\\to\\mathbb{R}$ and a threshold $\\tau\\in\\mathbb{R}$ such that, for every $k$-element subset $S\\subseteq V$,\n$$\nS\\in E \\iff \\sum_{v\\in S}c(v)>\\tau.\n$$",
+      "id": "second-threshold-condition",
+      "lean_fragment": "        (∃ (c : W → ℝ) (τ : ℝ), ∀ S : Finset W, S.card = k →\n          (S ∈ edgesK ↔ τ < ∑ v ∈ S, c v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V$ is independent if it contains no hyperedge. The independence polynomial is\n$$\nI(H;x)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ independent in }H}}x^{|S|}.\n$$",
+      "id": "independence-polynomial",
+      "lean_fragment": "    let independencePolynomial := fun (U : Type) [Fintype U] [DecidableEq U]\n        (edges : Finset (Finset U)) =>\n      ∑ S ∈ (Finset.univ : Finset (Finset U)).filter (fun S => ∀ e ∈ edges, ¬ e ⊆ S),\n        (Polynomial.X : Polynomial ℤ) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $I(H;x)=I(K;x)$,",
+      "id": "polynomial-equality",
+      "lean_fragment": "        independencePolynomial V edgesH = independencePolynomial W edgesK →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there be a bijection from the vertices of $H$ to the vertices of $K$ that carries the edge set of $H$ onto that of $K$?",
+      "id": "edge-set-isomorphism",
+      "lean_fragment": "        ∃ σ : V ≃ W, ∀ e : Finset V, e ∈ edgesH ↔ e.map σ.toEmbedding ∈ edgesK",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b469a68af632903cc0d0d283992636a9ab265b1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the two comparison classes, the alternating vertex construction, and the integer polynomial obtained by counting independent subsets. It asks whether equality of those polynomials forces a vertex bijection carrying one edge set onto the other.",
+      "credit": "Erchuan Zhang states the question in the first arXiv version of his paper and thanks David Suter for bringing the questions addressed in the paper to his attention. Trureturing certified a five-vertex counterexample to the broader question about two hypergraphs in the second threshold class.",
+      "motivation": "The independence polynomial records how many independent vertex subsets have each size. Zhang asks whether those counts determine an antiregular uniform hypergraph up to isomorphism among hypergraphs in the second threshold class.",
+      "statement": "For each integer $k\\ge 3$, let $H$ be a finite antiregular $k$-uniform hypergraph and let $K$ be any finite $T_2$-threshold $k$-uniform hypergraph. If $I(H;x)=I(K;x)$, must there be a bijection from the vertices of $H$ to the vertices of $K$ that carries the edge set of $H$ onto that of $K$?",
+      "title": "Do independence polynomials identify antiregular hypergraphs within the second threshold class?"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确了参与比较的两类超图、交替加入顶点的构造以及按大小统计独立集得到的整系数多项式，并询问多项式相等是否迫使两图的超边集由顶点双射一一对应。",
+      "credit": "Erchuan Zhang 在预印本第一版中提出此问，并在致谢中感谢 David Suter 提醒他关注文中所讨论的问题。Trureturing 对允许两图均取自第二类阈值超图的较广问题给出了经过形式验证的五顶点反例。",
+      "motivation": "独立多项式记录每种大小的独立顶点子集有多少个。Erchuan Zhang 问，这些计数能否在第二类阈值超图中唯一确定一个反正则均匀超图的同构类型。",
+      "statement": "对每个整数 $k\\ge 3$，设 $H$ 是有限反正则 $k$-均匀超图，$K$ 是任意有限 $T_2$ 阈值 $k$-均匀超图。若 $I(H;x)=I(K;x)$，是否必有从 $H$ 的顶点集到 $K$ 的顶点集的双射，将 $H$ 的超边集恰好映到 $K$ 的超边集？",
+      "title": "独立多项式能否在第二类阈值超图中唯一确定反正则超图？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-020327-6A03-ZhangAntiregularIndependencePolynomialUniqueness",
+  "review_scope": {
+    "boundary_cases": "The antiregular hypergraph has at least one vertex. Below the shared edge size both uniform edge conditions force edgelessness on any such small vertex set. The threshold test is vacuous when there is no subset of the shared size, and an exact threshold tie does not count as an edge.",
+    "correspondence": {
+      "conclusion": "The conclusion is an isomorphism given by one vertex bijection that carries the first hypergraph's edge set onto that of the second. Lean expresses this by an equivalence of edge membership for every subset under the image map.",
+      "correspondence": "Finite types and finite sets represent the vertex sets and edge families. A finite vertex order assigns a unique last vertex to each eligible subset. Filtering all subsets by edge avoidance and summing monomials by cardinality represents the source polynomial.",
+      "definitions": "Page two defines uniformity and the alternating antiregular construction in Definition One dot One and Equation Five. Page three defines independence and the polynomial in Equation Eight. The second condition of Definition Four dot One on page twelve specifies the threshold comparison class.",
+      "hypotheses": "The shared edge size is at least three. Both hypergraphs are finite and uniform at that size. The first admits an antiregular construction, the second admits real vertex labels and a strict threshold, and the full independence polynomials are equal.",
+      "reviewer": "site-review-Hsj4V17kP3339lAXvExqhUC0beFGnLPzDPU5YKTvWX8",
+      "scope": "The first question restricts one member of the pair to the antiregular class. The next sentence on page eighteen independently asks the broader question with two threshold members. Theorem Four dot Three gives the inclusion that relates the two scopes.",
+      "source_statement": "The paragraph before Example Three on page seventeen specifies the comparison family. The first question in the final paragraph of the conclusion on page eighteen asks for uniqueness of the antiregular hypergraph's independence polynomial within that family."
+    },
+    "dependencies": "The Lean claim imports Mathlib and defines the source conditions directly. The source definitions supply the correspondence. The threshold inclusion and the adjacent example explain the paper's scope, and the fixed Trureturing argument is background for the broader question.",
+    "domains": "The shared size is a natural number at least three. The vertex sets are arbitrary finite types with decidable equality, and the threshold witnesses are real numbers. The formal polynomial has integer coefficients given by counts of subsets.",
+    "nonvacuity": "At any permitted edge size, two one-vertex edgeless hypergraphs satisfy the construction and threshold hypotheses and have equal independence polynomials. The first hypergraph's singleton coefficient is positive, so an empty comparison vertex set cannot also satisfy polynomial equality.",
+    "preparer": "site-publication-0b469a68af632903cc0d0d283992636a9ab265b1",
+    "reviewer": "site-review-Hsj4V17kP3339lAXvExqhUC0beFGnLPzDPU5YKTvWX8",
+    "source_sha256": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895",
+    "target_digest": "350ff194ed9beecbca774e1e6bf1c85f879d76b566eef20c19d0d9edd548c182"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Erchuan Zhang"
+    ],
+    "locator": "Version one of the arXiv preprint, page seventeen, immediately before Example Three, and page eighteen, the first question in the final paragraph of the conclusion.",
+    "path": "README.md",
+    "prior_credit": "Erchuan Zhang states the question and thanks David Suter for bringing the questions in the paper to his attention. Trureturing certified a five-vertex counterexample to the broader threshold question. The second hypergraph of that pair admits the alternating construction illustrated in Zhang’s first figure.",
+    "revision": "0b469a68af632903cc0d0d283992636a9ab265b1",
+    "sha256": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895"
+  },
+  "source_digest": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895",
+  "sources": {
+    "README.md": {
+      "sha256": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let independencePolynomial := fun (U : Type) [Fintype U] [DecidableEq U]\n        (edges : Finset (Finset U)) =>\n      ∑ S ∈ (Finset.univ : Finset (Finset U)).filter (fun S => ∀ e ∈ edges, ¬ e ⊆ S),\n        (Polynomial.X : Polynomial ℤ) ^ S.card\n    ∀ (k : ℕ), 3 ≤ k →\n      ∀ (V W : Type) [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n        (edgesH : Finset (Finset V)) (edgesK : Finset (Finset W)),\n        (∀ e ∈ edgesH, e.card = k) →\n        (∀ e ∈ edgesK, e.card = k) →\n        (∃ (n : ℕ) (order : Fin n ≃ V) (firstDominating : Bool), 0 < n ∧\n          ∀ e : Finset (Fin n), e.card = k →\n            (e.map order.toEmbedding ∈ edgesH ↔\n              ∃ last ∈ e, (∀ i ∈ e, i ≤ last) ∧ k - 1 ≤ last.val ∧\n                (last.val - (k - 1)) % 2 = (if firstDominating then 0 else 1))) →\n        (∃ (c : W → ℝ) (τ : ℝ), ∀ S : Finset W, S.card = k →\n          (S ∈ edgesK ↔ τ < ∑ v ∈ S, c v)) →\n        independencePolynomial V edgesH = independencePolynomial W edgesK →\n        ∃ σ : V ≃ W, ∀ e : Finset V, e ∈ edgesH ↔ e.map σ.toEmbedding ∈ edgesK\n",
+    "state": "preparing",
+    "target_digest": "350ff194ed9beecbca774e1e6bf1c85f879d76b566eef20c19d0d9edd548c182"
+  },
+  "target_id": "proposition"
+}

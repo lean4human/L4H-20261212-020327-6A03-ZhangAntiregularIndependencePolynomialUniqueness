@@ -24,6 +24,30 @@
           "value": "此题考察按大小统计的独立集计数能否在 Zhang 指定的阈值超图类中唯一确定每个反正则超图的同构类型。"
         }
       },
+      "review": {
+        "boundary_cases": "The antiregular hypergraph has at least one vertex. Below the shared edge size both uniform edge conditions force edgelessness on any such small vertex set. The threshold test is vacuous when there is no subset of the shared size, and an exact threshold tie does not count as an edge.",
+        "correspondence": {
+          "conclusion": "The conclusion is an isomorphism given by one vertex bijection that carries the first hypergraph's edge set onto that of the second. Lean expresses this by an equivalence of edge membership for every subset under the image map.",
+          "correspondence": "Finite types and finite sets represent the vertex sets and edge families. A finite vertex order assigns a unique last vertex to each eligible subset. Filtering all subsets by edge avoidance and summing monomials by cardinality represents the source polynomial.",
+          "definitions": "Page two defines uniformity and the alternating antiregular construction in Definition One dot One and Equation Five. Page three defines independence and the polynomial in Equation Eight. The second condition of Definition Four dot One on page twelve specifies the threshold comparison class.",
+          "hypotheses": "The shared edge size is at least three. Both hypergraphs are finite and uniform at that size. The first admits an antiregular construction, the second admits real vertex labels and a strict threshold, and the full independence polynomials are equal.",
+          "reviewer": "site-review-Hsj4V17kP3339lAXvExqhUC0beFGnLPzDPU5YKTvWX8",
+          "scope": "The first question restricts one member of the pair to the antiregular class. The next sentence on page eighteen independently asks the broader question with two threshold members. Theorem Four dot Three gives the inclusion that relates the two scopes.",
+          "source_statement": "The paragraph before Example Three on page seventeen specifies the comparison family. The first question in the final paragraph of the conclusion on page eighteen asks for uniqueness of the antiregular hypergraph's independence polynomial within that family."
+        },
+        "dependencies": "The Lean claim imports Mathlib and defines the source conditions directly. The source definitions supply the correspondence. The threshold inclusion and the adjacent example explain the paper's scope, and the fixed Trureturing argument is background for the broader question.",
+        "domains": "The shared size is a natural number at least three. The vertex sets are arbitrary finite types with decidable equality, and the threshold witnesses are real numbers. The formal polynomial has integer coefficients given by counts of subsets.",
+        "evidence": {
+          "audit_sha256": "a2961dff9795d7c4d19a84b625b8996128d61894fd6838769df7753081b7ee01",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e02f82007c1e68b5dc1bfcfcbc095a0acbea4ef595251d207faa4e937c98b32a"
+        },
+        "nonvacuity": "At any permitted edge size, two one-vertex edgeless hypergraphs satisfy the construction and threshold hypotheses and have equal independence polynomials. The first hypergraph's singleton coefficient is positive, so an empty comparison vertex set cannot also satisfy polynomial equality.",
+        "preparer": "site-publication-0b469a68af632903cc0d0d283992636a9ab265b1",
+        "reviewer": "site-review-Hsj4V17kP3339lAXvExqhUC0beFGnLPzDPU5YKTvWX8",
+        "source_sha256": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895",
+        "target_digest": "350ff194ed9beecbca774e1e6bf1c85f879d76b566eef20c19d0d9edd548c182"
+      },
       "source": {
         "authors": [
           "Erchuan Zhang"
@@ -34,7 +58,7 @@
         "revision": "0b469a68af632903cc0d0d283992636a9ab265b1",
         "sha256": "2f7ea86885758309e43aee2bd58943bbbfeb93befb85b7560f8cb7d735f3a895"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "350ff194ed9beecbca774e1e6bf1c85f879d76b566eef20c19d0d9edd548c182"
     }
   }
